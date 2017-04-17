@@ -9,9 +9,11 @@ hipBLAS is written with [HiP](https://github.com/GPUOpen-ProfessionalCompute-Too
 
 For AMD platform and Ubuntu, ROCM can be installed with `sudo apt-get install rocm`. For other platforms, see [install ROCM](https://radeonopencompute.github.io/install.html). HIP is contained in ROCM. 
 
-Alternatively, for either AMD or NVIDIA, install [HIP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP).
+To verify the installation of ROCM see [install ROCM](https://radeonopencompute.github.io/install.html)
 
-To verify the installation see [install ROCM](https://radeonopencompute.github.io/install.html)
+Alternatively, for either AMD or NVIDIA, install [HIP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP). To check that HIP is installed, enter the command `hipconfig`. This should output information on the HIP installation. 
+
+
 
 
 ## Dependencies
