@@ -1,4 +1,4 @@
-hipBLAS is a thin interface that can be called from hcc or nvcc platforms. In the hipBLAS configure step the command hipconfig is called to determine if hipBLAS should be built for hcc or nvcc. When you include the file hipBLAS.h in your project in order to call hipBLAS functions, the hipcc compiler determines that the platform is hcc if the macro `__HIP_PLATFORM_HCC__` is defined, and the platform is nvcc if the macro `__HIP_PLATFORM_NVCC__` is defined. 
+hipBLAS is a thin interface that can be called from hcc or nvcc platforms. 
 
 ## Operating Systems
 
@@ -67,11 +67,15 @@ sudo cp -r ~/repos/hipBLAS-build/library-package /opt/rocm/hipblas
 ```
 
 ## Using hipBLAS
-The compiler should define one and only one of the following macros when compiling any file that includes the header hipblas.h:
+If hipcc is used to compile code that calls hipBLAS the correct platform is automatically detected. If another compiler is used, one and only one of the following macros should be defined for hcc and nvcc respectively:
 ```
 __HIP_PLATFORM_HCC__
 __HIP_PLATFORM_NVCC__
 ```
-These are automatically defined by hipcc, so no definition is required if you use hipcc.
+
+
+## Additional information
+* In the hipBLAS configure step the command hipconfig is called to determine if hipBLAS should be built for hcc or nvcc. 
+* Code that calls hipBLAS functions will include the header hipblas.h. In this file hipblas.h one and only one of the following macros is defined, and this determines of the platform is hcc or nvcc: `__HIP_PLATFORM_HCC__`,  `__HIP_PLATFORM_HCC__`. The compiler hipcc automatically defines the correct macro. If you use another compiler you must define the appropriate macro in your compile flags. 
 
 
