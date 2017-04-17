@@ -67,10 +67,10 @@ sudo cp -r ~/repos/hipBLAS-build/library-package /opt/rocm/hipblas
 ```
 
 ## Using hipBLAS
-If hipcc is used to compile code that calls hipBLAS the correct platform is automatically detected. If another compiler is used, one and only one of the following macros should be defined for hcc and nvcc respectively:
+If hipcc is used to compile code that calls hipBLAS the correct platform is automatically detected. If another compiler is used, one and only one of the following macro defines should be added to your compile flags for hcc or nvcc respectively:
 ```
-__HIP_PLATFORM_HCC__
-__HIP_PLATFORM_NVCC__
+-D__HIP_PLATFORM_HCC__
+-D__HIP_PLATFORM_NVCC__
 ```
 
 
