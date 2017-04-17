@@ -28,7 +28,7 @@ sudo apt-get install cmake-gui
 sudo apt-get install cmake-curses-gui
 ```
 #### rocBLAS
-hipBLAS needs to access the include file /opt/rocm/rocblas/include/rocblas.h. Install rocBLAS in /opt/rocm/rocblas
+hipBLAS needs to access the include file /opt/rocm/rocblas/include/rocblas.h. Install rocBLAS in /opt/rocm/rocblas. Installation instructions are at the [Wiki](https://github.com/RadeonOpenCompute/rocBLAS).
 
 ## Download
 
