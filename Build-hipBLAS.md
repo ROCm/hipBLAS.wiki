@@ -7,9 +7,12 @@ Linux only
 hipBLAS is written with [HiP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP) so it
  can run with [AMD's ROCM](https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
 
-For AMD platform and Ubuntu, ROCM can be installed with `sudo apt-get install rocm`. For other platforms, see [install ROCM](https://radeonopencompute.github.io/install.html). To verify the installation see [install ROCM](https://radeonopencompute.github.io/install.html)
+For AMD platform and Ubuntu, ROCM can be installed with `sudo apt-get install rocm`. For other platforms, see [install ROCM](https://radeonopencompute.github.io/install.html). HIP is contained in ROCM. 
 
-For NVIDIA platforms, please see the blog on the right side: [Setting up enviroment on NVIDIA platform](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Setting-up-enviroment-on-NVIDIA-platform). 
+Alternatively, for either AMD or NVIDIA, install [HIP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP).
+
+To verify the installation see [install ROCM](https://radeonopencompute.github.io/install.html)
+
 
 ## Dependencies
 
@@ -23,7 +26,7 @@ sudo apt-get install cmake-gui
 sudo apt-get install cmake-curses-gui
 ```
 #### rocBLAS
-
+hipBLAS needs to access the include file /opt/rocm/rocblas/include/rocblas.h. Install rocBLAS in /opt/rocm/rocblas
 
 ## Download
 
@@ -46,24 +49,20 @@ cmake ../hipBLAS -DBUILD_LIBRARY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS
 Build with
 ```
 cd ~/repos/hipBLAS-build
-make -j VERBOSE=1 >& make.lib.out
+make VERBOSE=1 >& make.lib.out
 ```
-## Libraries and include files
+## Install
+Install with the following:
+```
+cd ~/repos/hipBLAS-build/library-build
+make install
+```
+After installing, the library `libhipblas-hcc.a` will be in the directory `~/repos/hipBLAS-build/library-package/lib`. The include file `hipblas.h` will be in the directory `~/repos/hipBLAS-build/library-package/include`. If you 
+need the package installed in /opt/rocm/hipblas, copy with the following commands:
+```
+sudo mkdir -p /opt/rocm/hipblas
+sudo cp -r ~/repos/hipBLAS-build/library-package /opt/rocm/hipblas
+```
 
-After a successful build, libraries `libhipblas-hcc.a` and will be in the directory `hipBLAS-build/library-package/lib`. To call rocBLAS routines you need to link to both libraries.
 
-The include file `hipblas.h` will be in the directory `hipBLAS-build/library-package/include`.
-
-## Example code
-
-
-## Additional notes
-
-
-#### [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/hardware.html)
-
-Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  If users' GPU is Fiji, users do not need to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
-
-#### Known issues
-* 
 
