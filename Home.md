@@ -1,4 +1,4 @@
-hipBLAS is a thin interface that can be called from HIP on hcc or nvcc platforms. hipBLAS is configured for the appropriate platform using the command hipconfig to detect if it is hcc or nvcc. When you compile and link your HIP code to hipBLAS the hipcc compiler detects the platform is hcc if the macro __HIP_PLATFORM_HCC__ is defined, and nvcc if the macro __HIP_PLATFORM_NVCC__ is defined. 
+hipBLAS is a thin interface that can be called from HIP on hcc or nvcc platforms. hipBLAS is configured for the appropriate platform using the command hipconfig to detect if it is hcc or nvcc. When you compile and link your HIP code to hipBLAS the hipcc compiler detects the platform is hcc if the macro `__HIP_PLATFORM_HCC__` is defined, and nvcc if the macro `__HIP_PLATFORM_NVCC__` is defined. 
 
 ## Operating Systems
 
