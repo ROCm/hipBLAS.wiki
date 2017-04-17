@@ -72,6 +72,6 @@ The compiler should define one and only one of the following macros when compili
 __HIP_PLATFORM_HCC__
 __HIP_PLATFORM_NVCC__
 ```
-These are automatically defined by the hipcc compiler, so no definition is required if you use hipcc.
+These are automatically defined by hipcc, so no definition is required if you use hipcc.
 
 
