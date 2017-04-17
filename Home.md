@@ -30,15 +30,6 @@ sudo apt-get install cmake-curses-gui
 #### rocBLAS
 hipBLAS needs to access the include file /opt/rocm/rocblas/include/rocblas.h. Install rocBLAS in /opt/rocm/rocblas. Installation instructions are at the [Wiki](https://github.com/RadeonOpenCompute/rocBLAS/wiki).
 
-#### Macros required when including hipblas.h
-The compiler should define one and only one of the following macros when compiling any file that includes the header hipblas.h:
-```
-__HIP_PLATFORM_HCC__
-__HIP_PLATFORM_NVCC__
-```
-These are automatically defined by the hipcc compiler, so no definition is required if you use hipcc.
-
-
 ## Download
 
 Clone hipBLAS with the following commands: (Here it is assumed you will clone hipBLAS into the directory ~/repos/hipBLAS. You can choose to clone into any directory of your choice.)
@@ -75,5 +66,12 @@ sudo mkdir -p /opt/rocm/hipblas
 sudo cp -r ~/repos/hipBLAS-build/library-package /opt/rocm/hipblas
 ```
 
+## Using hipBLAS
+The compiler should define one and only one of the following macros when compiling any file that includes the header hipblas.h:
+```
+__HIP_PLATFORM_HCC__
+__HIP_PLATFORM_NVCC__
+```
+These are automatically defined by the hipcc compiler, so no definition is required if you use hipcc.
 
 
