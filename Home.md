@@ -75,7 +75,10 @@ __HIP_PLATFORM_NVCC__
 
 
 ## Additional information
-* In the hipBLAS configure step the command hipconfig is called to determine if hipBLAS should be built for hcc or nvcc. 
-* Code that calls hipBLAS functions will include the header hipblas.h. In this file hipblas.h one and only one of the following macros is defined, and this determines of the platform is hcc or nvcc: `__HIP_PLATFORM_HCC__`,  `__HIP_PLATFORM_HCC__`. The compiler hipcc automatically defines the correct macro. If you use another compiler you must define the appropriate macro in your compile flags. 
-
+* In the hipBLAS configure step the command hipconfig is called to determine if hipBLAS should be built for the platform hcc or the platform nvcc. 
+* Code that calls hipBLAS functions will include the header `hipblas.h`. When compiling code that includes `hipblas.h` one and only one of the following macros should be defined: `__HIP_PLATFORM_HCC__`,  `__HIP_PLATFORM_NVCC__`. This tells the compiler if the platform is hcc or nvc respectively. The compiler hipcc automatically defines the correct macro. If you use another compiler add one and only one of the following to your compile flags for hcc or nvcc respectively: 
+```
+-D__HIP_PLATFORM_HCC__
+-D__HIP_PLATFORM_NVCC__
+```
 
