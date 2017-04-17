@@ -1,10 +1,10 @@
-hipBLAS is a thin interface that can be called from HIP on hcc or nvcc platforms. hipBLAS is configured for the appropriate platform using the command hipconfig to detect if it is hcc or nvcc. When you compile and link your HIP code to hipBLAS the hipcc compiler detects the platform is hcc if the macro `__HIP_PLATFORM_HCC__` is defined, and nvcc if the macro `__HIP_PLATFORM_NVCC__` is defined. 
+hipBLAS is a thin interface that can be called from hcc or nvcc platforms. In the hipBLAS configure step the command hipconfig is called to determine if hipBLAS should be built for hcc or nvcc. When you include the file hipBLAS.h in your project in order to call hipBLAS functions, the hipcc compiler determines that the platform is hcc if the macro `__HIP_PLATFORM_HCC__` is defined, and the platform is nvcc if the macro `__HIP_PLATFORM_NVCC__` is defined. 
 
 ## Operating Systems
 
 Linux only
 
-## Choose platform
+## Platform, hcc or nvcc
 
 hipBLAS is written with [HiP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP) so it
  can run with [AMD's ROCM](https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
@@ -14,8 +14,6 @@ For AMD platform and Ubuntu, ROCM can be installed with `sudo apt-get install ro
 To verify the installation of ROCM see [install ROCM](https://radeonopencompute.github.io/install.html)
 
 Alternatively, for either AMD or NVIDIA, install [HIP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP). To check that HIP is installed, enter the command `hipconfig`. This should output information on the HIP installation. 
-
-
 
 
 ## Dependencies
@@ -31,6 +29,15 @@ sudo apt-get install cmake-curses-gui
 ```
 #### rocBLAS
 hipBLAS needs to access the include file /opt/rocm/rocblas/include/rocblas.h. Install rocBLAS in /opt/rocm/rocblas. Installation instructions are at the [Wiki](https://github.com/RadeonOpenCompute/rocBLAS/wiki).
+
+#### Macros required when including hipblas.h
+The compiler should define one and only one of the following macros when compiling any file that includes the header hipblas.h:
+```
+__HIP_PLATFORM_HCC__
+__HIP_PLATFORM_NVCC__
+```
+These are automatically defined by the hipcc compiler, so no definition is required if you use hipcc.
+
 
 ## Download
 
