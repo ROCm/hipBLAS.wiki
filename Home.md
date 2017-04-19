@@ -51,7 +51,7 @@ cmake ../hipBLAS -DBUILD_LIBRARY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS
 Build with
 ```
 cd ~/repos/hipBLAS-build
-make VERBOSE=1 >& make.lib.out
+make VERBOSE=1 2>&1 | tee make.lib.out
 ```
 ## Install
 Install with the following:
