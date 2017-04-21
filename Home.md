@@ -58,12 +58,8 @@ Install with the following:
 cd ~/repos/hipBLAS-build/library-build
 make install
 ```
-After installing, the library `libhipblas-hcc.a` will be in the directory `~/repos/hipBLAS-build/library-package/lib`. The include file `hipblas.h` will be in the directory `~/repos/hipBLAS-build/library-package/include`. If you 
-need the package installed in /opt/rocm/hipblas, copy with the following commands:
-```
-sudo mkdir -p /opt/rocm/hipblas
-sudo cp -r ~/repos/hipBLAS-build/library-package /opt/rocm/hipblas
-```
+After installing, the library `libhipblas-hcc.a` will be in the directory `~/repos/hipBLAS-build/library-package/lib`. The include file `hipblas.h` will be in the directory `~/repos/hipBLAS-build/library-package/include`. 
+
 ## Build deb package
 ```
 cd ~/repos/hipBLAS-build/library-build
