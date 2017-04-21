@@ -28,7 +28,7 @@ sudo apt-get install cmake-gui
 sudo apt-get install cmake-curses-gui
 ```
 #### rocBLAS
-hipBLAS needs to access the include file /opt/rocm/rocblas/include/rocblas.h. Install rocBLAS in the directory /opt/rocm/rocblas. Installation instructions are at the [Wiki](https://github.com/RadeonOpenCompute/rocBLAS/wiki).
+hipBLAS needs to access the rocBLAS project. Installation instructions for rocBLAS are at the [Wiki](https://github.com/RadeonOpenCompute/rocBLAS/wiki). In the hipBLAS configure step below, the rocBLAS install directory is specified with -DCMAKE_PREFIX_PATH=/opt/rocm/rocBLAS-build/library-package/
 
 ## Download
 
@@ -39,12 +39,11 @@ git clone -b master https://github.com/AMDComputeLibraries/hipBLAS.git
 ```
 
 ## Configure
-Configure using ccmake with the following:
+Configure using ccmake with the following. Note that it is assumed rocBLAS is installed in the directory /opt/rocm/rocBLAS-build/library-package. If you have rocBLAS installed in another directory, change the cmake command.
 ```
 mkdir ~/repos/hipBLAS-build
 cd ~/repos/hipBLAS-build
-
-cmake ../hipBLAS -DBUILD_LIBRARY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
+cmake ../hipBLAS -DBUILD_LIBRARY=ON -DBUILD_SHARED_LIBS=ON -DCMAKE_PREFIX_PATH=/opt/rocm/rocBLAS-build/library-package/-DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
 ```
 
 ## Build
