@@ -64,20 +64,13 @@ need the package installed in /opt/rocm/hipblas, copy with the following command
 sudo mkdir -p /opt/rocm/hipblas
 sudo cp -r ~/repos/hipBLAS-build/library-package /opt/rocm/hipblas
 ```
+## Build deb package
+```
+cd ~/repos/hipBLAS-build/library-build
+make package
+```
+The package file will be in the directory ~/repos/hipBLAS-build/library-build .
 
-## Using hipBLAS
-If hipcc is used to compile code that calls hipBLAS the correct platform is automatically detected. If another compiler is used, one and only one of the following macro defines should be added to your compile flags for hcc or nvcc respectively:
-```
--D__HIP_PLATFORM_HCC__
--D__HIP_PLATFORM_NVCC__
-```
 
 
-## Additional information
-* In the hipBLAS configure step the command hipconfig is called to determine if hipBLAS should be built for the platform hcc or the platform nvcc. 
-* Code that calls hipBLAS functions will include the header `hipblas.h`. When compiling code that includes `hipblas.h` one and only one of the following macros should be defined: `__HIP_PLATFORM_HCC__`,  `__HIP_PLATFORM_NVCC__`. This tells the compiler if the platform is hcc or nvc respectively. The compiler hipcc automatically defines the correct macro. If you use another compiler add one and only one of the following to your compile flags for hcc or nvcc respectively: 
-```
--D__HIP_PLATFORM_HCC__
--D__HIP_PLATFORM_NVCC__
-```
 
