@@ -39,11 +39,11 @@ git clone -b master https://github.com/AMDComputeLibraries/hipBLAS.git
 ```
 
 ## Configure
-Configure using cmake with the commands below. Note that it is assumed rocBLAS is installed in the directory /opt/rocm/rocBLAS-build/library-package. If you have rocBLAS installed in another directory, change `-DCMAKE_PREFIX_PATH` below to give the directory where rocBLAS is installed.
+Configure using cmake with the commands below. Note that it is assumed rocBLAS is installed in the directory ~/repos/rocBLAS-build/library-package. If you have rocBLAS installed in another directory, change `-DCMAKE_PREFIX_PATH` below to give the directory where rocBLAS is installed.
 ```
 mkdir ~/repos/hipBLAS-build
 cd ~/repos/hipBLAS-build
-cmake ../hipBLAS -DBUILD_LIBRARY=ON -DBUILD_SHARED_LIBS=ON -DCMAKE_PREFIX_PATH=/opt/rocm/rocBLAS-build/library-package -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
+cmake ../hipBLAS -DBUILD_LIBRARY=ON -DBUILD_SHARED_LIBS=ON -DCMAKE_PREFIX_PATH=~/repos/rocBLAS-build/library-package -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
 ```
 
 ## Build
