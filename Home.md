@@ -58,7 +58,7 @@ Install with the following:
 cd ~/repos/hipBLAS-build/library-build
 make install
 ```
-After installing, the library `libhipblas-hcc.a` will be in the directory `~/repos/hipBLAS-build/library-package/lib`. The include file `hipblas.h` will be in the directory `~/repos/hipBLAS-build/library-package/include`. 
+After installing, the library `libhipblas-hcc.so` will be in the directory `~/repos/hipBLAS-build/library-package/lib`. The include file `hipblas.h` will be in the directory `~/repos/hipBLAS-build/library-package/include`. 
 
 ## Build deb package
 ```
