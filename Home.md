@@ -35,7 +35,7 @@ hipBLAS needs to access the rocBLAS project. Installation instructions for rocBL
 Clone hipBLAS with the following commands: (Here it is assumed you will clone hipBLAS into the directory ~/repos/hipBLAS. You can choose to clone into any directory of your choice.)
 ```
 cd ~; mkdir -p repos; cd repos
-git clone -b master https://github.com/AMDComputeLibraries/hipBLAS.git
+git clone -b develop https://github.com/AMDComputeLibraries/hipBLAS.git
 ```
 
 ## Configure
