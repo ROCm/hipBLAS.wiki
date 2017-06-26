@@ -28,34 +28,47 @@ sudo apt-get install cmake-gui
 sudo apt-get install cmake-curses-gui
 ```
 #### rocBLAS
-hipBLAS needs to access the rocBLAS project. Installation instructions for rocBLAS are at the [Wiki](https://github.com/RadeonOpenCompute/rocBLAS/wiki). 
+hipBLAS needs to link the rocBLAS static libraries. These can be built with the following instructions. Additional information on rocBLAS is at https://github.com/ROCmSoftwarePlatform/rocBLAS/wiki/Build-rocBLAS-libraries-and-verification-code .
+```
+mkdir -p ~/repos && cd ~/repos && \
+git clone -b master https://github.com/ROCmSoftwarePlatform/rocBLAS.git && \
+mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && \
+cmake .. -DBUILD_SHARED_LIBS=OFF \
+-DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
+-DBUILD_CLIENTS_SAMPLES=OFF \
+-DHIP_ROOT=/opt/rocm/hip -DCMAKE_CXX_FLAGS=-fPIC && \
+make -j`nproc` 
+```
 
 ## Download
 
 Clone hipBLAS with the following commands: (Here it is assumed you will clone hipBLAS into the directory ~/repos/hipBLAS. You can choose to clone into any directory of your choice.)
 ```
-cd ~; mkdir -p repos; cd repos
-git clone -b develop https://github.com/AMDComputeLibraries/hipBLAS.git
+mkdir -p ~/repos; cd ~/repos
+git clone -b develop https://github.com/ROCmSoftwarePlatform/hipBLAS.git
 ```
 
 ## Configure
 Configure using cmake with the commands below. Note that it is assumed rocBLAS is installed in the directory ~/repos/rocBLAS-build/library-package. If you have rocBLAS installed in another directory, change `-DCMAKE_PREFIX_PATH` below to give the directory where rocBLAS is installed.
 ```
-mkdir ~/repos/hipBLAS-build
-cd ~/repos/hipBLAS-build
-cmake ../hipBLAS -DBUILD_LIBRARY=ON -DBUILD_SHARED_LIBS=ON -DCMAKE_PREFIX_PATH=~/repos/rocBLAS-build/library-package -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
+mkdir -p ~/repos/hipBLAS/build; cd ~/repos/hipBLAS/build
+cmake .. -DBUILD_LIBRARY=ON \
+-DBUILD_SHARED_LIBS=ON \
+-DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
+-DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_CXX_FLAGS=-fPIC
 ```
 
 ## Build
 Build with
 ```
-cd ~/repos/hipBLAS-build
+cd ~/repos/hipBLAS/build
 make VERBOSE=1 2>&1 | tee make.lib.out
 ```
 ## Install
 Install with the following:
 ```
-cd ~/repos/hipBLAS-build/library-build
+cd ~/repos/hipBLAS/build/library-build
 make install
 ```
 After installing, the library `libhipblas-hcc.so` will be in the directory `~/repos/hipBLAS-build/library-package/lib`. The include file `hipblas.h` will be in the directory `~/repos/hipBLAS-build/library-package/include`. 
