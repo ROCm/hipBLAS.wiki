@@ -2,19 +2,14 @@ hipBLAS is a thin interface that can be called from hcc or nvcc platforms.
 
 ## Operating Systems
 
-Linux only
+Linux only.
 
 ## Platform, hcc or nvcc
 
 hipBLAS is written with [HiP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP) so it
  can run with [AMD's ROCM](https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
 
-For AMD platform and Ubuntu, ROCM can be installed with `sudo apt-get install rocm`. For other platforms, see [install ROCM](https://radeonopencompute.github.io/install.html). HIP is contained in ROCM. 
-
-To verify the installation of ROCM see [install ROCM](https://radeonopencompute.github.io/install.html)
-
-Alternatively, for either AMD or NVIDIA, install [HIP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP). To check that HIP is installed, enter the command `hipconfig`. This should output information on the HIP installation. 
-
+Instructions to install and verify installation of ROCm are at [ROCM](https://github.com/RadeonOpenCompute/ROCm).
 
 ## Dependencies
 
@@ -45,7 +40,7 @@ make -j`nproc`
 Clone hipBLAS with the following commands: (Here it is assumed you will clone hipBLAS into the directory ~/repos/hipBLAS. You can choose to clone into any directory of your choice.)
 ```
 mkdir -p ~/repos; cd ~/repos
-git clone -b develop https://github.com/ROCmSoftwarePlatform/hipBLAS.git
+git clone -b master https://github.com/ROCmSoftwarePlatform/hipBLAS.git
 ```
 
 ## Configure
@@ -72,7 +67,7 @@ make install
 ```
 After installing, the library `libhipblas-hcc.so` will be in the directory `~/repos/hipBLAS-build/library-package/lib`. The include file `hipblas.h` will be in the directory `~/repos/hipBLAS-build/library-package/include`. 
 
-## Build deb package
+## Build deb and rpm packages
 ```
 cd ~/repos/hipBLAS-build/library-build
 make package
