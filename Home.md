@@ -23,16 +23,9 @@ sudo apt-get install cmake-gui
 sudo apt-get install cmake-curses-gui
 ```
 #### rocBLAS
-hipBLAS needs to link the rocBLAS static libraries. These can be built with the following instructions. Additional information on rocBLAS is at https://github.com/ROCmSoftwarePlatform/rocBLAS/wiki/Build-rocBLAS-libraries-and-verification-code .
+rocBLAS needs to be installed in /opt/rocm/rocblas. If rocBLAS is not in /opt/rocm/rocblas you can install it with 
 ```
-mkdir -p ~/repos && cd ~/repos && \
-git clone -b master https://github.com/ROCmSoftwarePlatform/rocBLAS.git && \
-mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && \
-cmake .. -DBUILD_SHARED_LIBS=OFF \
--DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
--DBUILD_CLIENTS_SAMPLES=OFF \
--DHIP_ROOT=/opt/rocm/hip -DCMAKE_CXX_FLAGS=-fPIC && \
-make -j`nproc` 
+sudo apt-get install rocblas
 ```
 
 ## Download
@@ -48,7 +41,7 @@ Configure using cmake with the commands below. Note that it is assumed rocBLAS i
 ```
 mkdir -p ~/repos/hipBLAS/build; cd ~/repos/hipBLAS/build
 cmake .. \
--DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
+-DCMAKE_PREFIX_PATH=~/opt/rocm/rocblas \
 -DCPACK_PACKAGING_INSTALL_PREFIX=/opt/rocm/hipblas \
 -DCMAKE_CXX_FLAGS=-fPIC
 ```
