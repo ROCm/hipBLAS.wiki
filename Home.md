@@ -41,7 +41,7 @@ Configure using cmake with the commands below. Note that it is assumed rocBLAS i
 ```
 mkdir -p ~/repos/hipBLAS/build; cd ~/repos/hipBLAS/build
 cmake .. \
--DCMAKE_PREFIX_PATH=~/opt/rocm/rocblas \
+-DCMAKE_PREFIX_PATH=/opt/rocm/rocblas \
 -DCPACK_PACKAGING_INSTALL_PREFIX=/opt/rocm/hipblas \
 -DCMAKE_CXX_FLAGS=-fPIC
 ```
