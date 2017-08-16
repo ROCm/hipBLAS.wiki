@@ -62,7 +62,7 @@ After installing, the library `libhipblas-hcc.so` will be in the directory `~/re
 
 ## Build deb and rpm packages
 ```
-cd ~/repos/hipBLAS-build/library-build
+cd ~/repos/hipBLAS/build/library-build
 make package
 ```
 The package file will be in the directory `~/repos/hipBLAS-build/library-build` .
