@@ -30,7 +30,7 @@ sudo apt-get install rocblas
 
 ## Download
 
-Clone hipBLAS with the following commands: (Here it is asshttps://github.com/ROCmSoftwarePlatform/hipBLAS/wikiumed you will clone hipBLAS into the directory ~/repos/hipBLAS. You can choose to clone into any directory of your choice.)
+Clone hipBLAS with the following commands: (Here it is assumed you will clone hipBLAS into the directory ~/repos/hipBLAS. You can choose to clone into any directory of your choice.)
 ```
 mkdir -p ~/repos; cd ~/repos
 git clone -b master https://github.com/ROCmSoftwarePlatform/hipBLAS.git
