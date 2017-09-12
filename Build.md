@@ -1,4 +1,4 @@
-## BUILD
+## Dependencies For Building Library
 
 #### CMake 3.5 or later
 The build infrastructure for hipBLAS is based on [Cmake](https://cmake.org/) v3.5.  This is the version of cmake available on ROCm supported platforms.  If you are on a headless machine without the x-windows system, we recommend using **ccmake**; if you have access to X-windows, we recommend using **cmake-gui**.
@@ -7,12 +7,12 @@ Install one-liners cmake:
 * Ubuntu: `sudo apt install cmake-qt-gui`
 * Fedora: `sudo dnf install cmake-gui`
 
-#### Bash helper build script (Ubuntu only)
+## Build Library Using Script (Ubuntu only)
 The root of this repository has a helper bash script `install.sh` to build and install hipBLAS on Ubuntu with a single command.  It does not take a lot of options and hard-codes configuration that can be specified through invoking cmake directly, but it's a great way to get started quickly and can serve as an example of how to build/install.  A few commands in the script need sudo access, so it may prompt you for a password.
-*  `./install -h` -- shows help
-*  `./install -id` -- build library, build dependencies and install (-d flag only needs to be passed once on a system)
+*  `./install.sh -h` -- shows help
+*  `./install.sh -id` -- build library, build dependencies and install (-d flag only needs to be passed once on a system)
 
-#### Configuring and building library
+## Build Library Using Individual Commands
 ```bash
 mkdir -p [HIPBLAS_BUILD_DIR]/release
 cd [HIPBLAS_BUILD_DIR]/release
@@ -23,10 +23,10 @@ make -j$(nproc)
 sudo make install # sudo required if installing into system directory such as /opt/rocm
 ```
 
-### hipBLAS clients
+## Build Library + Tests + Benchmarks + Samples Using Individual Commands
 The repository contains source for clients that serve as samples, tests and benchmarks.  Clients source can be found in the clients subdir.
 
-### Dependencies (only necessary for hipBLAS clients)
+#### Dependencies (only necessary for hipBLAS clients)
 The hipBLAS samples have no external dependencies, but our unit test and benchmarking applications do.  These clients introduce the following dependencies:
 1.  [boost](http://www.boost.org/)
 2.  [lapack](https://github.com/Reference-LAPACK/lapack-release)
