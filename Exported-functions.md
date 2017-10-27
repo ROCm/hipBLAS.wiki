@@ -20,26 +20,26 @@
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
 | hipblasXscal | x | x | | | |
-| hipblasXscalBatched | x | x | | | |
 | hipblasXcopy | x | x | | | |
-| hipblasXcopyBatched | x | x | | | |
 | hipblasXdot |  x | x | | | |
-| hipblasXdotBatched |  x | x | | | |
 | hipblasXaxpy | x | x | | | |
-| hipblasXaxpyBatched | x | | | | |
 | hipblasXasum | x | x | | | |
-| hipblasXasumBatched | x | x | | | |
+| hipblasiXamax | x | x | | | |
 
 #### Level 2
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
 | hipblasXgemv | x | x | | | |
-| hipblasXgemvBatched | x | | | | |
 | hipblasXger | x | x | | | |
-| hipblasXgerBatched | x | | | | |
 
 #### Level 3
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
 | hipblasXgemm | x | x | | | |
 | hipblasXgemmStridedBatched | x | x | | | |
+
+#### Blas like functions
+| Function | single | double | single complex | double complex | half |
+| --- | --- | --- | --- | --- | --- |
+| hipblasXgeam | x | x | | | |
+
