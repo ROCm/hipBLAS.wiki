@@ -22,7 +22,7 @@
 | hipblasXscal | x | x | | | |
 | hipblasXcopy | x | x | | | |
 | hipblasXdot |  x | x | | | |
-| hipblasXaxpy | x | x | | | |
+| hipblasXaxpy | x | x | | | x |
 | hipblasXasum | x | x | | | |
 | hipblasiXamax | x | x | | | |
 
