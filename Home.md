@@ -1,7 +1,7 @@
 ## Building hipBLAS
 
-1. For instructions to build rocblas library and clients, see [Build rocBLAS libraries and verification code](Build).
-2. For instructions on how to run/use the client code, see [Build rocBLAS libraries, verification-code, tests and benchmarks](Running).
+1. For instructions to build rocblas library and clients, see [Build hipBLAS libraries and verification code](Build).
+2. For instructions on how to run/use the client code, see [Build hipBLAS libraries, verification-code, tests and benchmarks](Running).
 
 ## Functionality
 hipBLAS exports the following [BLAS-like functions](Exported-functions) at this time.
